@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="stylesheet" href="/style.css">
+  </head>
+
+  <body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aura AI</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Inter,system-ui,sans-serif;
+  background:#050611;
+  color:#fff;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+body:before{
+  content:"";position:fixed;inset:-30%;
+  background:
+    radial-gradient(circle at 20% 20%,#7c3cff44,transparent 25%),
+    radial-gradient(circle at 80% 70%,#00d9ff33,transparent 25%);
+  filter:blur(70px);z-index:-1;
+}
+.app{max-width:520px;margin:auto;min-height:100vh;padding:18px 15px 110px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:25px}
+.logo{display:flex;align-items:center;gap:10px}
+.aura{
+  width:43px;height:43px;border-radius:15px;
+  background:linear-gradient(135deg,#9b5cff,#00d9ff);
+  display:grid;place-items:center;font-size:23px;
+  box-shadow:0 0 30px #7d4dff88;
+}
+.logo h1{font-size:22px}.logo span{color:#9c8cff}
+.status{font-size:11px;color:#72ffd1;background:#72ffd114;padding:7px 10px;border-radius:20px}
+.hero{text-align:center;padding:15px 5px 28px}
+.hero h2{font-size:35px;line-height:1.1;margin-bottom:10px}
+.hero h2 span{background:linear-gradient(90deg,#a66cff,#25e5ff);color:transparent;background-clip:text}
+.hero p{color:#8e91a8;font-size:14px}
+.card{
+  background:linear-gradient(145deg,#111325dd,#090a17dd);
+  border:1px solid #ffffff10;border-radius:23px;
+  padding:18px;margin-bottom:14px;
+  box-shadow:0 15px 50px #0005;backdrop-filter:blur(18px)
+}
+.weather{display:flex;align-items:center;justify-content:space-between}
+.weather .temp{font-size:39px;font-weight:700}
+.weather small{color:#8e91a8}.weather-icon{font-size:48px}
+.section-title{font-size:14px;color:#aeb1c7;margin:5px 2px 12px}
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.tool{
+  border:1px solid #ffffff0d;background:#ffffff06;border-radius:18px;
+  padding:17px;cursor:pointer;transition:.2s
+}
+.tool:hover{transform:translateY(-3px);background:#ffffff0d}
+.tool .icon{font-size:25px;margin-bottom:9px}.tool b{font-size:14px}
+.tool p{font-size:11px;color:#85899f;margin-top:4px}
+.chat{margin-top:20px}
+.messages{height:210px;overflow:auto;padding:4px}
+.msg{max-width:86%;padding:12px 14px;border-radius:16px;margin:8px 0;font-size:13px;line-height:1.45}
+.ai{background:#ffffff08;border:1px solid #ffffff08}
+.user{background:linear-gradient(135deg,#7046d8,#167da5);margin-left:auto}
+.inputbar{
+  display:flex;gap:8px;margin-top:12px;background:#0d0f20;
+  border:1px solid #ffffff12;border-radius:20px;padding:7px
+}
+.inputbar input{
+  flex:1;background:none;border:0;outline:0;color:#fff;padding:10px;font-size:14px
+}
+button{
+  border:0;color:white;background:linear-gradient(135deg,#8054ff,#16bde5);
+  border-radius:15px;padding:11px 16px;font-weight:700;cursor:pointer
+}
+.bottom{
+  position:fixed;bottom:0;left:0;right:0;margin:auto;max-width:520px;
+  display:flex;justify-content:space-around;padding:12px 8px 18px;
+  background:#070814ee;border-top:1px solid #ffffff0d;backdrop-filter:blur(20px)
+}
+.bottom button{background:none;padding:6px;color:#777b94;font-size:11px}
+.bottom button.active{color:#b797ff}
+#output{display:none;margin-top:14px}
+.loader{display:inline-block;width:14px;height:14px;border:2px solid #ffffff33;border-top-color:#fff;border-radius:50%;animation:r .7s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+  <div class="logo">
+    <div class="aura">✦</div>
+    <h1>Aura <span>AI</span></h1>
+  </div>
+  <div class="status">● ONLINE</div>
+</header>
+
+<section class="hero">
+  <h2>Your <span>creative AI</span></h2>
+  <p>Ask anything. Build anything. Create anything.</p>
+</section>
+
+<div class="card weather">
+  <div>
+    <small>LIVE WEATHER • YOUR LOCATION</small>
+    <div class="temp" id="temp">--°</div>
+    <small id="weatherText">Getting weather...</small>
+  </div>
+  <div class="weather-icon" id="weatherIcon">☁️</div>
+</div>
+
+<div class="section-title">POWERFUL TOOLS</div>
+
+<div class="tools">
+  <div class="tool" onclick="openTool('💡','Idea Generator')">
+    <div class="icon">💡</div><b>Ideas</b><p>Brainstorm anything</p>
+  </div>
+  <div class="tool" onclick="openTool('💻','Project Builder')">
+    <div class="icon">💻</div><b>Build Projects</b><p>Apps, websites & code</p>
+  </div>
+  <div class="tool" onclick="openTool('🎨','Image Creator')">
+    <div class="icon">🎨</div><b>Create Images</b><p>Generate visuals</p>
+  </div>
+  <div class="tool" onclick="openTool('🎬','Video Creator')">
+    <div class="icon">🎬</div><b>Create Videos</b><p>Scripts & concepts</p>
+  </div>
+  <div class="tool" onclick="openTool('📝','Writer')">
+    <div class="icon">📝</div><b>Write</b><p>Posts, stories & docs</p>
+  </div>
+  <div class="tool" onclick="openTool('🧠','Research')">
+    <div class="icon">🧠</div><b>Research</b><p>Learn & analyze</p>
+  </div>
+</div>
+
+<div class="card chat">
+  <div class="section-title">AURA ASSISTANT</div>
+  <div class="messages" id="messages">
+    <div class="msg ai">Hey! I'm Aura ✦<br>What would you like to create today?</div>
+  </div>
+
+  <div class="inputbar">
+    <input id="input" placeholder="Ask Aura anything..." onkeydown="if(event.key==='Enter')send()">
+    <button onclick="send()">➤</button>
+  </div>
+</div>
+
+<div class="card" id="output"></div>
+
+</div>
+
+<nav class="bottom">
+  <button class="active">✦<br>Home</button>
+  <button onclick="focusChat()">◉<br>Chat</button>
+  <button onclick="openTool('⚡','Create')">＋<br>Create</button>
+  <button onclick="openTool('⚙️','Settings')">⚙<br>Settings</button>
+</nav>
+
+<script>
+const input=document.getElementById("input");
+const messages=document.getElementById("messages");
+const output=document.getElementById("output");
+
+function addMessage(text,type){
+  const d=document.createElement("div");
+  d.className="msg "+type;
+  d.innerHTML=text;
+  messages.appendChild(d);
+  messages.scrollTop=messages.scrollHeight;
+}
+
+function send(){
+  const q=input.value.trim();
+  if(!q)return;
+  addMessage(q,"user");
+  input.value="";
+  setTimeout(()=>{
+    addMessage(
+      "I can help you with that ✦<br><br>"+
+      "For a fully connected Aura AI, connect this interface to an AI API/backend. "+
+      "Then Aura can generate real answers, code, images, videos and files.",
+      "ai"
+    );
+  },500);
+}
+
+function openTool(icon,title){
+  output.style.display="block";
+  output.innerHTML=
+    "<div style='font-size:25px;margin-bottom:8px'>"+icon+"</div>"+
+    "<b style='font-size:18px'>"+title+"</b>"+
+    "<p style='color:#85899f;margin-top:8px;font-size:13px'>"+
+    "Aura is ready. Tell me what you want to make and I'll help you build it.</p>"+
+    "<button style='margin-top:14px' onclick='focusChat()'>Start creating →</button>";
+  output.scrollIntoView({behavior:"smooth"});
+}
+
+function focusChat(){
+  input.focus();
+  document.querySelector(".chat").scrollIntoView({behavior:"smooth"});
+}
+
+async function weather(){
+  try{
+    if(!navigator.geolocation)throw 0;
+    navigator.geolocation.getCurrentPosition(async pos=>{
+      const {latitude,longitude}=pos.coords;
+      const r=await fetch(
+        `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,weather_code&timezone=auto`
+      );
+      const d=await r.json();
+      document.getElementById("temp").textContent=Math.round(d.current.temperature_2m)+"°C";
+      const code=d.current.weather_code;
+      let icon="☀️",text="Clear";
+      if(code>=1&&code<=3){icon="🌤️";text="Partly cloudy"}
+      if(code>=45&&code<=48){icon="🌫️";text="Foggy"}
+      if(code>=51&&code<=67){icon="🌧️";text="Rainy"}
+      if(code>=71&&code<=77){icon="❄️";text="Snow"}
+      if(code>=80&&code<=99){icon="⛈️";text="Stormy"}
+      document.getElementById("weatherIcon").textContent=icon;
+      document.getElementById("weatherText").textContent=text+" • Live";
+    },()=>document.getElementById("weatherText").textContent="Location permission needed");
+  }catch(e){
+    document.getElementById("weatherText").textContent="Weather unavailable";
+  }
+}
+weather();
+</script>
+</body>
+</html>
+    <script src="/script.js"></script>
+  </body>
+
+</html>
